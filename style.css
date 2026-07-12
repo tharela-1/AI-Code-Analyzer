@@ -1,0 +1,244 @@
+*{
+    font-family: monospace;
+}
+body, span, h1, h2, h3, h4, h5, h6, p, ul, ol{
+    line-height: 1.5;
+}
+
+body{
+    font-family: monospace;
+    .title{
+        font-size: 24px;
+        font-family: monospace;
+        padding: 10px;
+    }
+    .tools{
+        font-size: 18px;
+        padding: 10px;
+        margin: 10px;
+        font-family: monospace;
+        height: 65px;
+        width: 100px;
+        text-decoration: none;
+        color: black;
+    }
+    .head{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .listObj{
+        font-size: 14px;
+        font-family: monospace;
+        margin: 5px;
+        height: 25px;
+        width: 90%;
+    }
+    .field{
+        border: 1px solid black;
+        width: 97%;
+        margin: 5px;
+        flex: 1;
+        padding: 5px;
+    }
+    .field2{
+        border: 1px solid black;
+        width: 48%;
+        margin: 5px;
+        flex: 1;
+        padding: 5px;
+    }
+    .container{
+        display: flex;
+        flex-direction: row;
+    }
+    .subContainer{
+        display: flex;
+        flex-direction: row;
+    }
+    .actionObj{
+        padding: 5px;
+        margin: 10px;
+        font-family: monospace;
+        font-size: 14px;
+    }
+    .longListObj{
+        font-size: 14px;
+        font-family: monospace;
+        margin: 5px;
+        color: blue;
+        width: 90%;
+    }
+    textarea{
+        resize: none;
+    }
+    .heading{
+        font-family: monospace;
+        font-size: 16px;
+        margin-left: 5px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    
+    #reset1:hover{
+        background-color: red;
+        color: white;
+    }
+    #feedback-button:hover{
+        background-color: green;
+        color: white;
+    }
+    #sendCode{
+        color: green;
+    }
+    .separator{
+        font-family: monospace;
+        font-size: 20px;
+        margin-left: 10px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        margin-right:10px;
+    }
+    .indent1{
+        margin-left: 32px;
+    }
+    #update:hover{
+        background-color: green;
+        color: white;
+    }
+    #homePage{
+        font-size: 16px;
+        font-family: monospace;
+    }
+    #homePage:hover{
+        background-color: blue;
+        color: white;
+    }
+    #srcCode{
+        font-size: 16px;
+    }
+    #srcCode:hover{
+        background-color: purple;
+        color: white;
+    }
+    #code2{
+        font-size: 16px;
+        font-family: monospace;
+    }
+    #code2:hover{
+        background-color: purple;
+        color: white;
+    }
+    #welcome2{
+        font-size: 16px;
+        font-family: monospace;
+    }
+    #welcome2:hover{
+        background-color: lightblue;
+    }
+    #feedback2{
+        font-size: 16px;
+        font-family: monospace;
+    }
+    #feedback2:hover{
+        background-color: green;
+        color: white;
+    }
+    /*Button animations
+    1. Use the transform : scale(x) to get the size of the button to the x*100% size of the original size.
+    2. Use opacity to set how light or solid the button is when pressed. 0 -> Light 1 -> Solid*/
+    .actionObj:active{
+        transform: scale(0.97);
+        opacity: 0.95;
+    }
+    .tools:active{
+        transform: scale(0.97);
+        opacity: 0.95;
+    }
+    .tools:hover{
+        transform: scale(1.03);
+    }
+    .actionObj:hover{
+        transform: scale(1.03);
+    }
+    button{
+        transition: transform 0.25s ease;
+        font-family: monospace;
+    }
+    .secHead{
+        font-family: monospace;
+        font-size: 16px;
+        margin-left: 5px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    .divSecHead{
+        text-align: center;
+    }
+    #inputSectionComponent{
+        display: block;
+    }
+    #outputSectionComponent{
+        display: none;
+    }
+    #feedbackSectionComponent{
+        display: none;
+    }
+    .tabs{
+        display: flex;
+        justify-content: center;
+    }
+    #inputTab{
+        width: 100px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+    #outputTab{
+        width: 100px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+    #feedbackTab{
+        width: 100px;
+        height: 50px;
+        font-size: 16px;
+        font-family: monospace;
+    }
+    #sendCode-button:hover{
+        background-color: green;
+        color: white;
+    }
+    #codeBugsText{
+      color: red;
+    }
+    #codeFixesText{
+      color: green;
+    }
+    #codeReviewText{
+      color: blue;
+    }
+    #progLangText{
+      color: #fc03ad;
+    }
+    #codeQualityText{
+      color: black;
+    }
+    /*Disables the password view eye symbol from Microsoft Edge and Internet Explorer*/
+    input::-ms-reveal{
+        display: none;
+    }
+    /*Media query to adjust the items in the box items*/
+    @media (max-width: 768px){
+        .container{
+            flex-direction: column;
+        }
+        .subContainer{
+          flex-direction: column;
+        }
+        .field2{
+          width: 96%;
+        }
+    }
+}

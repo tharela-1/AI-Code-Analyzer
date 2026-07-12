@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Code Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="head">
+    <span class="title">AI Code Analyzer -- Home Page</span>
+    <div style="display: flex; justify-content: flex-end">
+      <button class="tools" id="help" onclick="window.location.href='/help';">Help</button>
+    </div>
+  </div>
+  <hr class="line">
+  <div class="tabs">
+    <button onclick="showInputSection()" class="actionObj" id="inputTab">Input</button>
+    <button onclick="showOutputSection()" class="actionObj" id="outputTab">Output</button>
+    <button onclick="showFeedbackSection()" class="actionObj" id="feedbackTab">Feedback</button>
+  </div>
+  <div class="container">
+    <div class="field" id="inputSectionComponent">
+      <div class="divSecHead">
+        <span class="heading">Input Section</span>
+      </div>
+      <hr class="line">
+      <div class="secHead">
+        <span class="heading">NOTE: The fields marked with <span class="heading" style="color: red;">*</span> 
+        are required fields.</span>
+      </div>
+      <hr class="line">
+      <form method="POST" onsubmit="generateReview(event)">
+        <label class="listObj" for="codeObj">Enter the code that you need to review with AI (max 10250 characters)<span style="color: red">*</span>
+        </label>
+        <br><br>
+        <textarea required name="codeObj" class="longListObj" rows="15" cols="88" placeholder="Enter Code here..." 
+        id="codeText" maxlength="10250"
+        oninput = "if(this.value.length>10250){this.value = this.value.slice(0,10250)}"></textarea>
+        <br><br>
+        <button class="actionObj" id="sendCode-button">Generate AI Review</button>
+        <input type="reset" id="reset1" class="actionObj">
+      </form>
+      <br>
+      <span class="heading">By using this website you agree to the <a href='/help'>Terms of Service</a>, <a href='/help'>
+              Privacy Policy</a> and the <a href='/help'>License Terms</a> of it.</span>
+      <br>
+      <span class="heading">DO NOT share any sensitive code or any other sensitive information. The code you 
+        provide is sent to the AI service for analysis. So before submitting REMOVE any SENSITIVE data such as the 
+        passwords, API Keys, DB user name and DB passwords etc., Use this website only with the code that you are authorized 
+        to share. DO NOT share any sort of malicious code to get AI review through this website.
+      </span>
+    </div>
+    <div class="field" id="outputSectionComponent">
+      <div class="divSecHead">
+        <span class="heading">Output Section</span>
+      </div>
+      <hr class="line">
+      <div class="subContainer">
+        <div class="field2">
+            <label for="bugsList" class="heading">Bugs Found</label>
+            <br><br>
+            <textarea required name="bugsList" class="longListObj" rows="15" cols="88" placeholder="Found bugs are here..." 
+            id="codeBugsText" readonly></textarea>
+            <br><br>
+            <label for="fixesList" class="heading">Recommended Fixes</label>
+            <br><br>
+            <textarea required name="fixesList" class="longListObj" rows="15" cols="88" placeholder="Recommended fixes are here..." 
+            id="codeFixesText" readonly></textarea>
+            <br><br>
+          </div>
+          <div class="field2">
+            <label for="codeReview" class="heading">Code Review</label>
+            <br><br>
+            <textarea required name="codeReview" class="longListObj" rows="15" cols="88" placeholder="Get Code Review here..." 
+            id="codeReviewText" readonly></textarea>
+            <br><br>
+            <label for="codeReview" class="heading">Programming Language Used</label>
+            <br><br>
+            <input type="text" required name="codeReview" class="listObj" placeholder="Programming Language Used is..." 
+            id="progLangText" readonly>
+            <br><br>
+            <label for="codeQuality" class="heading">Code Quality</label>
+            <br><br>
+            <input type="text" required name="codeQuality" class="listObj" placeholder="Code Quality is..." 
+            id="codeQualityText" readonly>
+            <br><br>
+            <hr class="line">
+            <span class="heading">By using this website you agree to the <a href='/help'>Terms of Service</a>, <a href='/help'>
+              Privacy Policy</a> and the <a href='/help'>License Terms</a> of it.</span>
+            <br><br>
+            <span class="heading">You can access the source code by clicking on the button given here:</span>
+            <button onclick="window.location.href='https://github.com/tharela-1'" class="actionObj"
+            id="code2">Go to Source Code</button>
+          </div>
+        </div>
+    </div>
+    <div class="field" id="feedbackSectionComponent">
+      <div class="divSecHead">
+        <span class="heading">Feedback Section</span>
+      </div>
+      <hr class="line">
+      <div class="secHead">
+        <span class="heading">NOTE: The fields marked with <span style="color: red">*</span> are required fields.</span>
+      </div>
+      <hr class="line">
+      <div class = "container2">
+        <form method="POST" onsubmit="sendFeedback(event)">
+          <label class="listObj" for="feedback">Enter the feedback that you would like to 
+            give (max 1000 characters)<span style="color: red">*</span></label>
+          <br><br>
+          <textarea required name="feedback" class="longListObj" rows="15" cols="88" maxlength="1000"
+          oninput= "if(this.value.length>1000){this.value = this.value.slice(0,1000)}"
+          placeholder="Enter Text here..." id="feedback"></textarea>
+          <br>
+          <button class="actionObj" id="feedback-button">Send Feedback</button>
+        </form>
+        <br>
+        <span class="heading">By using this website you agree to the <a href='/help'>Terms of Service</a>, <a href='/help'>
+              Privacy Policy</a> and the <a href='/help'>License Terms</a> of it.</span>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>      
+</body>
+</html>
